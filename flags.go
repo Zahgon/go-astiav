@@ -8,439 +8,420 @@ import (
 type BuffersinkFlags astikit.BitFlags
 
 func NewBuffersinkFlags(fs ...BuffersinkFlag) BuffersinkFlags {
-	o := BuffersinkFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(BuffersinkFlags)
 }
 
 func (fs BuffersinkFlags) Add(f BuffersinkFlag) BuffersinkFlags {
-	return BuffersinkFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(BuffersinkFlags)
 }
 
 func (fs BuffersinkFlags) Del(f BuffersinkFlag) BuffersinkFlags {
-	return BuffersinkFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(BuffersinkFlags)
 }
 
-func (fs BuffersinkFlags) Has(f BuffersinkFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs BuffersinkFlags) Has(f BuffersinkFlag) bool { _ = "STUB: not implemented"; return false }
 
 type BuffersrcFlags astikit.BitFlags
 
 func NewBuffersrcFlags(fs ...BuffersrcFlag) BuffersrcFlags {
-	o := BuffersrcFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(BuffersrcFlags)
 }
 
 func (fs BuffersrcFlags) Add(f BuffersrcFlag) BuffersrcFlags {
-	return BuffersrcFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(BuffersrcFlags)
 }
 
 func (fs BuffersrcFlags) Del(f BuffersrcFlag) BuffersrcFlags {
-	return BuffersrcFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(BuffersrcFlags)
 }
 
-func (fs BuffersrcFlags) Has(f BuffersrcFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs BuffersrcFlags) Has(f BuffersrcFlag) bool { _ = "STUB: not implemented"; return false }
 
 type CodecContextFlags astikit.BitFlags
 
 func NewCodecContextFlags(fs ...CodecContextFlag) CodecContextFlags {
-	o := CodecContextFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(CodecContextFlags)
 }
 
 func (fs CodecContextFlags) Add(f CodecContextFlag) CodecContextFlags {
-	return CodecContextFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(CodecContextFlags)
 }
 
 func (fs CodecContextFlags) Del(f CodecContextFlag) CodecContextFlags {
-	return CodecContextFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(CodecContextFlags)
 }
 
-func (fs CodecContextFlags) Has(f CodecContextFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs CodecContextFlags) Has(f CodecContextFlag) bool { _ = "STUB: not implemented"; return false }
 
 type CodecContextFlags2 astikit.BitFlags
 
 func NewCodecContextFlags2(fs ...CodecContextFlag2) CodecContextFlags2 {
-	o := CodecContextFlags2(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(CodecContextFlags2)
 }
 
 func (fs CodecContextFlags2) Add(f CodecContextFlag2) CodecContextFlags2 {
-	return CodecContextFlags2(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(CodecContextFlags2)
 }
 
 func (fs CodecContextFlags2) Del(f CodecContextFlag2) CodecContextFlags2 {
-	return CodecContextFlags2(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(CodecContextFlags2)
 }
 
-func (fs CodecContextFlags2) Has(f CodecContextFlag2) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs CodecContextFlags2) Has(f CodecContextFlag2) bool { _ = "STUB: not implemented"; return false }
 
 type CodecHardwareConfigMethodFlags astikit.BitFlags
 
 func NewCodecHardwareConfigMethodFlags(fs ...CodecHardwareConfigMethodFlag) CodecHardwareConfigMethodFlags {
-	o := CodecHardwareConfigMethodFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(CodecHardwareConfigMethodFlags)
 }
 
 func (fs CodecHardwareConfigMethodFlags) Add(f CodecHardwareConfigMethodFlag) CodecHardwareConfigMethodFlags {
-	return CodecHardwareConfigMethodFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(CodecHardwareConfigMethodFlags)
 }
 
 func (fs CodecHardwareConfigMethodFlags) Del(f CodecHardwareConfigMethodFlag) CodecHardwareConfigMethodFlags {
-	return CodecHardwareConfigMethodFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(CodecHardwareConfigMethodFlags)
 }
 
-func (fs CodecHardwareConfigMethodFlags) Has(f CodecHardwareConfigMethodFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs CodecHardwareConfigMethodFlags) Has(f CodecHardwareConfigMethodFlag) bool {
+	_ = "STUB: not implemented"
+	return false
+}
 
 type DictionaryFlags astikit.BitFlags
 
 func NewDictionaryFlags(fs ...DictionaryFlag) DictionaryFlags {
-	o := DictionaryFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(DictionaryFlags)
 }
 
 func (fs DictionaryFlags) Add(f DictionaryFlag) DictionaryFlags {
-	return DictionaryFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(DictionaryFlags)
 }
 
 func (fs DictionaryFlags) Del(f DictionaryFlag) DictionaryFlags {
-	return DictionaryFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(DictionaryFlags)
 }
 
-func (fs DictionaryFlags) Has(f DictionaryFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs DictionaryFlags) Has(f DictionaryFlag) bool { _ = "STUB: not implemented"; return false }
 
 type DispositionFlags astikit.BitFlags
 
 func NewDispositionFlags(fs ...DispositionFlag) DispositionFlags {
-	o := DispositionFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(DispositionFlags)
 }
 
 func (fs DispositionFlags) Add(f DispositionFlag) DispositionFlags {
-	return DispositionFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(DispositionFlags)
 }
 
 func (fs DispositionFlags) Del(f DispositionFlag) DispositionFlags {
-	return DispositionFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(DispositionFlags)
 }
 
-func (fs DispositionFlags) Has(f DispositionFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs DispositionFlags) Has(f DispositionFlag) bool { _ = "STUB: not implemented"; return false }
 
 type ErrorRecognitionFlags astikit.BitFlags
 
 func NewErrorRecognitionFlags(fs ...ErrorRecognitionFlag) ErrorRecognitionFlags {
-	o := ErrorRecognitionFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(ErrorRecognitionFlags)
 }
 
 func (fs ErrorRecognitionFlags) Add(f ErrorRecognitionFlag) ErrorRecognitionFlags {
-	return ErrorRecognitionFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(ErrorRecognitionFlags)
 }
 
 func (fs ErrorRecognitionFlags) Del(f ErrorRecognitionFlag) ErrorRecognitionFlags {
-	return ErrorRecognitionFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(ErrorRecognitionFlags)
 }
 
-func (fs ErrorRecognitionFlags) Has(f ErrorRecognitionFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs ErrorRecognitionFlags) Has(f ErrorRecognitionFlag) bool {
+	_ = "STUB: not implemented"
+	return false
+}
 
 type FilterFlags astikit.BitFlags
 
 func NewFilterFlags(fs ...FilterFlag) FilterFlags {
-	o := FilterFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(FilterFlags)
 }
 
 func (fs FilterFlags) Add(f FilterFlag) FilterFlags {
-	return FilterFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FilterFlags)
 }
 
 func (fs FilterFlags) Del(f FilterFlag) FilterFlags {
-	return FilterFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FilterFlags)
 }
 
-func (fs FilterFlags) Has(f FilterFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs FilterFlags) Has(f FilterFlag) bool { _ = "STUB: not implemented"; return false }
 
 type FilterCommandFlags astikit.BitFlags
 
 func NewFilterCommandFlags(fs ...FilterCommandFlag) FilterCommandFlags {
-	o := FilterCommandFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(FilterCommandFlags)
 }
 
 func (fs FilterCommandFlags) Add(f FilterCommandFlag) FilterCommandFlags {
-	return FilterCommandFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FilterCommandFlags)
 }
 
 func (fs FilterCommandFlags) Del(f FilterCommandFlag) FilterCommandFlags {
-	return FilterCommandFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FilterCommandFlags)
 }
 
-func (fs FilterCommandFlags) Has(f FilterCommandFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs FilterCommandFlags) Has(f FilterCommandFlag) bool { _ = "STUB: not implemented"; return false }
 
 type FormatContextFlags astikit.BitFlags
 
 func NewFormatContextFlags(fs ...FormatContextFlag) FormatContextFlags {
-	o := FormatContextFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(FormatContextFlags)
 }
 
 func (fs FormatContextFlags) Add(f FormatContextFlag) FormatContextFlags {
-	return FormatContextFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FormatContextFlags)
 }
 
 func (fs FormatContextFlags) Del(f FormatContextFlag) FormatContextFlags {
-	return FormatContextFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FormatContextFlags)
 }
 
-func (fs FormatContextFlags) Has(f FormatContextFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs FormatContextFlags) Has(f FormatContextFlag) bool { _ = "STUB: not implemented"; return false }
 
 type FormatContextCtxFlags astikit.BitFlags
 
 func NewFormatContextCtxFlags(fs ...FormatContextCtxFlag) FormatContextCtxFlags {
-	o := FormatContextCtxFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(FormatContextCtxFlags)
 }
 
 func (fs FormatContextCtxFlags) Add(f FormatContextCtxFlag) FormatContextCtxFlags {
-	return FormatContextCtxFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FormatContextCtxFlags)
 }
 
 func (fs FormatContextCtxFlags) Del(f FormatContextCtxFlag) FormatContextCtxFlags {
-	return FormatContextCtxFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FormatContextCtxFlags)
 }
 
-func (fs FormatContextCtxFlags) Has(f FormatContextCtxFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs FormatContextCtxFlags) Has(f FormatContextCtxFlag) bool {
+	_ = "STUB: not implemented"
+	return false
+}
 
 type FormatEventFlags astikit.BitFlags
 
 func NewFormatEventFlags(fs ...FormatEventFlag) FormatEventFlags {
-	o := FormatEventFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(FormatEventFlags)
 }
 
 func (fs FormatEventFlags) Add(f FormatEventFlag) FormatEventFlags {
-	return FormatEventFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FormatEventFlags)
 }
 
 func (fs FormatEventFlags) Del(f FormatEventFlag) FormatEventFlags {
-	return FormatEventFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FormatEventFlags)
 }
 
-func (fs FormatEventFlags) Has(f FormatEventFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs FormatEventFlags) Has(f FormatEventFlag) bool { _ = "STUB: not implemented"; return false }
 
 type FrameFlags astikit.BitFlags
 
-func NewFrameFlags(fs ...FrameFlag) FrameFlags {
-	o := FrameFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
-}
+func NewFrameFlags(fs ...FrameFlag) FrameFlags { _ = "STUB: not implemented"; return *new(FrameFlags) }
 
 func (fs FrameFlags) Add(f FrameFlag) FrameFlags {
-	return FrameFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FrameFlags)
 }
 
 func (fs FrameFlags) Del(f FrameFlag) FrameFlags {
-	return FrameFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(FrameFlags)
 }
 
-func (fs FrameFlags) Has(f FrameFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs FrameFlags) Has(f FrameFlag) bool { _ = "STUB: not implemented"; return false }
 
 type IOContextFlags astikit.BitFlags
 
 func NewIOContextFlags(fs ...IOContextFlag) IOContextFlags {
-	o := IOContextFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(IOContextFlags)
 }
 
 func (fs IOContextFlags) Add(f IOContextFlag) IOContextFlags {
-	return IOContextFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(IOContextFlags)
 }
 
 func (fs IOContextFlags) Del(f IOContextFlag) IOContextFlags {
-	return IOContextFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(IOContextFlags)
 }
 
-func (fs IOContextFlags) Has(f IOContextFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs IOContextFlags) Has(f IOContextFlag) bool { _ = "STUB: not implemented"; return false }
 
 type IOFormatFlags astikit.BitFlags
 
 func NewIOFormatFlags(fs ...IOFormatFlag) IOFormatFlags {
-	o := IOFormatFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(IOFormatFlags)
 }
 
 func (fs IOFormatFlags) Add(f IOFormatFlag) IOFormatFlags {
-	return IOFormatFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(IOFormatFlags)
 }
 
 func (fs IOFormatFlags) Del(f IOFormatFlag) IOFormatFlags {
-	return IOFormatFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(IOFormatFlags)
 }
 
-func (fs IOFormatFlags) Has(f IOFormatFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs IOFormatFlags) Has(f IOFormatFlag) bool { _ = "STUB: not implemented"; return false }
 
 type OptionSearchFlags astikit.BitFlags
 
 func NewOptionSearchFlags(fs ...OptionSearchFlag) OptionSearchFlags {
-	o := OptionSearchFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(OptionSearchFlags)
 }
 
 func (fs OptionSearchFlags) Add(f OptionSearchFlag) OptionSearchFlags {
-	return OptionSearchFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(OptionSearchFlags)
 }
 
 func (fs OptionSearchFlags) Del(f OptionSearchFlag) OptionSearchFlags {
-	return OptionSearchFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(OptionSearchFlags)
 }
 
-func (fs OptionSearchFlags) Has(f OptionSearchFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs OptionSearchFlags) Has(f OptionSearchFlag) bool { _ = "STUB: not implemented"; return false }
 
 type PacketFlags astikit.BitFlags
 
 func NewPacketFlags(fs ...PacketFlag) PacketFlags {
-	o := PacketFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(PacketFlags)
 }
 
 func (fs PacketFlags) Add(f PacketFlag) PacketFlags {
-	return PacketFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(PacketFlags)
 }
 
 func (fs PacketFlags) Del(f PacketFlag) PacketFlags {
-	return PacketFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(PacketFlags)
 }
 
-func (fs PacketFlags) Has(f PacketFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs PacketFlags) Has(f PacketFlag) bool { _ = "STUB: not implemented"; return false }
 
 type PixelFormatDescriptorFlags astikit.BitFlags
 
 func NewPixelFormatDescriptorFlags(fs ...PixelFormatDescriptorFlag) PixelFormatDescriptorFlags {
-	o := PixelFormatDescriptorFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(PixelFormatDescriptorFlags)
 }
 
 func (fs PixelFormatDescriptorFlags) Add(f PixelFormatDescriptorFlag) PixelFormatDescriptorFlags {
-	return PixelFormatDescriptorFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(PixelFormatDescriptorFlags)
 }
 
 func (fs PixelFormatDescriptorFlags) Del(f PixelFormatDescriptorFlag) PixelFormatDescriptorFlags {
-	return PixelFormatDescriptorFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(PixelFormatDescriptorFlags)
 }
 
-func (fs PixelFormatDescriptorFlags) Has(f PixelFormatDescriptorFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs PixelFormatDescriptorFlags) Has(f PixelFormatDescriptorFlag) bool {
+	_ = "STUB: not implemented"
+	return false
+}
 
 type SeekFlags astikit.BitFlags
 
-func NewSeekFlags(fs ...SeekFlag) SeekFlags {
-	o := SeekFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
-}
+func NewSeekFlags(fs ...SeekFlag) SeekFlags { _ = "STUB: not implemented"; return *new(SeekFlags) }
 
-func (fs SeekFlags) Add(f SeekFlag) SeekFlags {
-	return SeekFlags(astikit.BitFlags(fs).Add(uint64(f)))
-}
+func (fs SeekFlags) Add(f SeekFlag) SeekFlags { _ = "STUB: not implemented"; return *new(SeekFlags) }
 
-func (fs SeekFlags) Del(f SeekFlag) SeekFlags {
-	return SeekFlags(astikit.BitFlags(fs).Del(uint64(f)))
-}
+func (fs SeekFlags) Del(f SeekFlag) SeekFlags { _ = "STUB: not implemented"; return *new(SeekFlags) }
 
-func (fs SeekFlags) Has(f SeekFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs SeekFlags) Has(f SeekFlag) bool { _ = "STUB: not implemented"; return false }
 
 type SoftwareScaleContextFlags astikit.BitFlags
 
 func NewSoftwareScaleContextFlags(fs ...SoftwareScaleContextFlag) SoftwareScaleContextFlags {
-	o := SoftwareScaleContextFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(SoftwareScaleContextFlags)
 }
 
 func (fs SoftwareScaleContextFlags) Add(f SoftwareScaleContextFlag) SoftwareScaleContextFlags {
-	return SoftwareScaleContextFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(SoftwareScaleContextFlags)
 }
 
 func (fs SoftwareScaleContextFlags) Del(f SoftwareScaleContextFlag) SoftwareScaleContextFlags {
-	return SoftwareScaleContextFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(SoftwareScaleContextFlags)
 }
 
-func (fs SoftwareScaleContextFlags) Has(f SoftwareScaleContextFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs SoftwareScaleContextFlags) Has(f SoftwareScaleContextFlag) bool {
+	_ = "STUB: not implemented"
+	return false
+}
 
 type StreamEventFlags astikit.BitFlags
 
 func NewStreamEventFlags(fs ...StreamEventFlag) StreamEventFlags {
-	o := StreamEventFlags(0)
-	for _, f := range fs {
-		o = o.Add(f)
-	}
-	return o
+	_ = "STUB: not implemented"
+	return *new(StreamEventFlags)
 }
 
 func (fs StreamEventFlags) Add(f StreamEventFlag) StreamEventFlags {
-	return StreamEventFlags(astikit.BitFlags(fs).Add(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(StreamEventFlags)
 }
 
 func (fs StreamEventFlags) Del(f StreamEventFlag) StreamEventFlags {
-	return StreamEventFlags(astikit.BitFlags(fs).Del(uint64(f)))
+	_ = "STUB: not implemented"
+	return *new(StreamEventFlags)
 }
 
-func (fs StreamEventFlags) Has(f StreamEventFlag) bool { return astikit.BitFlags(fs).Has(uint64(f)) }
+func (fs StreamEventFlags) Has(f StreamEventFlag) bool { _ = "STUB: not implemented"; return false }

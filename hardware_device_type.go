@@ -2,9 +2,6 @@ package astiav
 
 //#include <libavutil/hwcontext.h>
 import "C"
-import (
-	"unsafe"
-)
 
 // https://ffmpeg.org/doxygen/8.0/hwcontext_8h.html#acf25724be4b066a51ad86aa9214b0d34
 type HardwareDeviceType C.enum_AVHWDeviceType
@@ -25,17 +22,16 @@ const (
 )
 
 // https://ffmpeg.org/doxygen/8.0/hwcontext_8h.html#afb2b99a15f3fdde25a2fd19353ac5a67
-func (t HardwareDeviceType) Name() string {
-	return C.GoString(C.av_hwdevice_get_type_name((C.enum_AVHWDeviceType)(t)))
-}
+func (t HardwareDeviceType) Name() string { _ = "STUB: not implemented"; return "" }
 
 func (t HardwareDeviceType) String() string {
-	return t.Name()
+	_ = "STUB: not implemented"
+
+	// https://ffmpeg.org/doxygen/8.0/hwcontext_8h.html#a541943ddced791765349645a30adfa4d
+	return ""
 }
 
-// https://ffmpeg.org/doxygen/8.0/hwcontext_8h.html#a541943ddced791765349645a30adfa4d
 func FindHardwareDeviceTypeByName(n string) HardwareDeviceType {
-	cn := C.CString(n)
-	defer C.free(unsafe.Pointer(cn))
-	return HardwareDeviceType(C.av_hwdevice_find_type_by_name(cn))
+	_ = "STUB: not implemented"
+	return *new(HardwareDeviceType)
 }

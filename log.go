@@ -23,64 +23,31 @@ const (
 )
 
 // https://ffmpeg.org/doxygen/8.0/group__lavu__log.html#ga1fd32c74db581e3e2e7f35d277bb1e24
-func SetLogLevel(l LogLevel) {
-	C.av_log_set_level(C.int(l))
-}
+func SetLogLevel(l LogLevel) { _ = "STUB: not implemented"; return }
 
 // https://ffmpeg.org/doxygen/8.0/group__lavu__log.html#gae8ada5cc5722548d8698650b05207904
-func GetLogLevel() LogLevel {
-	return LogLevel(C.av_log_get_level())
-}
+func GetLogLevel() LogLevel { _ = "STUB: not implemented"; return *new(LogLevel) }
 
 type LogCallback func(c Classer, l LogLevel, fmt, msg string)
 
 var logCallback LogCallback
 
 // https://ffmpeg.org/doxygen/8.0/group__lavu__log.html#ga14034761faf581a8b9ed6ef19b313708
-func SetLogCallback(c LogCallback) {
-	logCallback = c
-	C.astiavSetLogCallback()
-}
+func SetLogCallback(c LogCallback) { _ = "STUB: not implemented"; return }
 
 //export goAstiavLogCallback
 func goAstiavLogCallback(ptr unsafe.Pointer, level C.int, fmt, msg *C.char) {
+	_ = "STUB: not implemented"
 	// No callback
-	if logCallback == nil {
-		return
-	}
-
-	// Get classer
-	var c Classer
-	if ptr != nil {
-		var ok bool
-		if c, ok = classers.get(ptr); !ok {
-			c = newUnknownClasser(ptr)
-		}
-	}
-
-	// Callback
-	logCallback(c, LogLevel(level), C.GoString(fmt), C.GoString(msg))
+	return
 }
+
+// Get classer
+
+// Callback
 
 // https://ffmpeg.org/doxygen/8.0/group__lavu__log.html#ga5bd132d2e4ac6f9843ef6d8e3c05050a
-func ResetLogCallback() {
-	C.astiavResetLogCallback()
-}
+func ResetLogCallback() { _ = "STUB: not implemented"; return }
 
 // https://ffmpeg.org/doxygen/8.0/group__lavu__log.html#gabd386ffd4b27637cf34e98d5d1a6e8ae
-func Log(c Classer, l LogLevel, fmt string, args ...string) {
-	fmtc := C.CString(fmt)
-	defer C.free(unsafe.Pointer(fmtc))
-	argc := (*C.char)(nil)
-	if len(args) > 0 {
-		argc = C.CString(args[0])
-		defer C.free(unsafe.Pointer(argc))
-	}
-	var ptr unsafe.Pointer
-	if c != nil {
-		if cl := c.Class(); cl != nil {
-			ptr = cl.ptr
-		}
-	}
-	C.astiavLog(ptr, C.int(l), fmtc, argc)
-}
+func Log(c Classer, l LogLevel, fmt string, args ...string) { _ = "STUB: not implemented"; return }

@@ -149,209 +149,77 @@ func main() {
 }
 
 func openInputFile() (err error) {
+	_ = "STUB: not implemented"
 	// Allocate input format context
-	if inputFormatContext = astiav.AllocFormatContext(); inputFormatContext == nil {
-		err = errors.New("main: input format context is nil")
-		return
-	}
-	c.Add(inputFormatContext.Free)
-
-	// Open input
-	if err = inputFormatContext.OpenInput(*input, nil, nil); err != nil {
-		err = fmt.Errorf("main: opening input failed: %w", err)
-		return
-	}
-	c.Add(inputFormatContext.CloseInput)
-
-	// Find stream info
-	if err = inputFormatContext.FindStreamInfo(nil); err != nil {
-		err = fmt.Errorf("main: finding stream info failed: %w", err)
-		return
-	}
-
-	// Loop through streams
-	for _, is := range inputFormatContext.Streams() {
-		// Only process video
-		if is.CodecParameters().MediaType() != astiav.MediaTypeVideo {
-			continue
-		}
-
-		// Create stream
-		s = &stream{
-			inputStream: is,
-			lastPts:     astiav.NoPtsValue,
-		}
-
-		// Find decoder
-		if s.decCodec = astiav.FindDecoder(is.CodecParameters().CodecID()); s.decCodec == nil {
-			err = errors.New("main: codec is nil")
-			return
-		}
-
-		// Allocate codec context
-		if s.decCodecContext = astiav.AllocCodecContext(s.decCodec); s.decCodecContext == nil {
-			err = errors.New("main: codec context is nil")
-			return
-		}
-		c.Add(s.decCodecContext.Free)
-
-		// Update codec context
-		if err = is.CodecParameters().ToCodecContext(s.decCodecContext); err != nil {
-			err = fmt.Errorf("main: updating codec context failed: %w", err)
-			return
-		}
-
-		// Open codec context
-		if err = s.decCodecContext.Open(s.decCodec, nil); err != nil {
-			err = fmt.Errorf("main: opening codec context failed: %w", err)
-			return
-		}
-
-		// Allocate frame
-		s.decFrame = astiav.AllocFrame()
-		c.Add(s.decFrame.Free)
-
-		break
-	}
-
-	// No video stream
-	if s == nil {
-		err = errors.New("main: no video stream")
-		return
-	}
-	return
+	return nil
 }
+
+// Open input
+
+// Find stream info
+
+// Loop through streams
+
+// Only process video
+
+// Create stream
+
+// Find decoder
+
+// Allocate codec context
+
+// Update codec context
+
+// Open codec context
+
+// Allocate frame
+
+// No video stream
 
 func initFilter() (err error) {
+	_ = "STUB: not implemented"
 	// Allocate graph
-	if s.filterGraph = astiav.AllocFilterGraph(); s.filterGraph == nil {
-		err = errors.New("main: graph is nil")
-		return
-	}
-	c.Add(s.filterGraph.Free)
-
-	// Allocate outputs
-	outputs := astiav.AllocFilterInOut()
-	if outputs == nil {
-		err = errors.New("main: outputs is nil")
-		return
-	}
-	c.Add(outputs.Free)
-
-	// Allocate inputs
-	inputs := astiav.AllocFilterInOut()
-	if inputs == nil {
-		err = errors.New("main: inputs is nil")
-		return
-	}
-	c.Add(inputs.Free)
-
-	// Create buffersrc
-	buffersrc := astiav.FindFilterByName("buffer")
-	if buffersrc == nil {
-		err = errors.New("main: buffersrc is nil")
-		return
-	}
-
-	// Create buffersink
-	buffersink := astiav.FindFilterByName("buffersink")
-	if buffersink == nil {
-		err = errors.New("main: buffersink is nil")
-		return
-	}
-
-	// Create filter contexts
-	if s.buffersrcContext, err = s.filterGraph.NewBuffersrcFilterContext(buffersrc, "in"); err != nil {
-		err = fmt.Errorf("main: creating buffersrc context failed: %w", err)
-		return
-	}
-	if s.buffersinkContext, err = s.filterGraph.NewBuffersinkFilterContext(buffersink, "in"); err != nil {
-		err = fmt.Errorf("main: creating buffersink context failed: %w", err)
-		return
-	}
-
-	// Create buffersrc context parameters
-	buffersrcContextParameters := astiav.AllocBuffersrcFilterContextParameters()
-	defer buffersrcContextParameters.Free()
-	buffersrcContextParameters.SetHeight(s.decCodecContext.Height())
-	buffersrcContextParameters.SetPixelFormat(s.decCodecContext.PixelFormat())
-	buffersrcContextParameters.SetSampleAspectRatio(s.decCodecContext.SampleAspectRatio())
-	buffersrcContextParameters.SetTimeBase(s.inputStream.TimeBase())
-	buffersrcContextParameters.SetWidth(s.decCodecContext.Width())
-
-	// Set buffersrc context parameters
-	if err = s.buffersrcContext.SetParameters(buffersrcContextParameters); err != nil {
-		err = fmt.Errorf("main: setting buffersrc context parameters failed: %w", err)
-		return
-	}
-
-	// Initialize buffersrc context
-	if err = s.buffersrcContext.Initialize(nil); err != nil {
-		err = fmt.Errorf("main: initializing buffersrc context failed: %w", err)
-		return
-	}
-
-	// Update outputs
-	outputs.SetName("in")
-	outputs.SetFilterContext(s.buffersrcContext.FilterContext())
-	outputs.SetPadIdx(0)
-	outputs.SetNext(nil)
-
-	// Update inputs
-	inputs.SetName("out")
-	inputs.SetFilterContext(s.buffersinkContext.FilterContext())
-	inputs.SetPadIdx(0)
-	inputs.SetNext(nil)
-
-	// Parse
-	if err = s.filterGraph.Parse("transpose=cclock", inputs, outputs); err != nil {
-		err = fmt.Errorf("main: parsing filter failed: %w", err)
-		return
-	}
-
-	// Configure
-	if err = s.filterGraph.Configure(); err != nil {
-		err = fmt.Errorf("main: configuring filter failed: %w", err)
-		return
-	}
-
-	// Allocate frame
-	s.filterFrame = astiav.AllocFrame()
-	c.Add(s.filterFrame.Free)
-	return
+	return nil
 }
+
+// Allocate outputs
+
+// Allocate inputs
+
+// Create buffersrc
+
+// Create buffersink
+
+// Create filter contexts
+
+// Create buffersrc context parameters
+
+// Set buffersrc context parameters
+
+// Initialize buffersrc context
+
+// Update outputs
+
+// Update inputs
+
+// Parse
+
+// Configure
+
+// Allocate frame
 
 func filterFrame(f *astiav.Frame, s *stream) (err error) {
+	_ = "STUB: not implemented"
 	// Add frame
-	if err = s.buffersrcContext.AddFrame(f, astiav.NewBuffersrcFlags(astiav.BuffersrcFlagKeepRef)); err != nil {
-		err = fmt.Errorf("main: adding frame failed: %w", err)
-		return
-	}
-
-	// Loop
-	for {
-		// We use a closure to ease unreferencing the frame
-		if stop, err := func() (bool, error) {
-			// Get frame
-			if err := s.buffersinkContext.GetFrame(s.filterFrame, astiav.NewBuffersinkFlags()); err != nil {
-				if errors.Is(err, astiav.ErrEof) || errors.Is(err, astiav.ErrEagain) {
-					return true, nil
-				}
-				return false, fmt.Errorf("main: getting frame failed: %w", err)
-			}
-
-			// Make sure to unrefernce the frame
-			defer s.filterFrame.Unref()
-
-			// Do something with filtered frame
-			log.Printf("new filtered frame: %dx%d\n", s.filterFrame.Width(), s.filterFrame.Height())
-			return false, nil
-		}(); err != nil {
-			return err
-		} else if stop {
-			break
-		}
-
-	}
-	return
+	return nil
 }
+
+// Loop
+
+// We use a closure to ease unreferencing the frame
+
+// Get frame
+
+// Make sure to unrefernce the frame
+
+// Do something with filtered frame

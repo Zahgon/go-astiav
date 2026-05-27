@@ -5,7 +5,6 @@ package astiav
 //#include <libavutil/pixdesc.h>
 //#include <libavutil/pixfmt.h>
 import "C"
-import "unsafe"
 
 // https://ffmpeg.org/doxygen/8.0/pixfmt_8h.html#a9a8e335cf3be472042bc9f0cf80cd4c5
 type PixelFormat C.enum_AVPixelFormat
@@ -203,21 +202,14 @@ const (
 )
 
 // https://ffmpeg.org/doxygen/8.0/pixdesc_8c.html#ab92e2a8a9b58c982560c49df9f01e47e
-func (f PixelFormat) Name() string {
-	return C.GoString(C.av_get_pix_fmt_name((C.enum_AVPixelFormat)(f)))
-}
+func (f PixelFormat) Name() string { _ = "STUB: not implemented"; return "" }
 
-func (f PixelFormat) String() string {
-	return f.Name()
-}
+func (f PixelFormat) String() string { _ = "STUB: not implemented"; return "" }
 
-func (f PixelFormat) Descriptor() *PixelFormatDescriptor {
-	return newPixelFormatDescriptorFromC(C.av_pix_fmt_desc_get((C.enum_AVPixelFormat)(f)))
-}
+func (f PixelFormat) Descriptor() *PixelFormatDescriptor { _ = "STUB: not implemented"; return nil }
 
 // https://ffmpeg.org/doxygen/8.0/pixdesc_8c.html#a925ef18d69c24c3be8c53d5a7dc0660e
 func FindPixelFormatByName(name string) PixelFormat {
-	cn := C.CString(name)
-	defer C.free(unsafe.Pointer(cn))
-	return PixelFormat(C.av_get_pix_fmt(cn))
+	_ = "STUB: not implemented"
+	return *new(PixelFormat)
 }

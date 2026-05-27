@@ -5,10 +5,6 @@ type FilterPad struct {
 	mediaType MediaType
 }
 
-func newFilterPad(mediaType MediaType) *FilterPad {
-	return &FilterPad{mediaType: mediaType}
-}
+func newFilterPad(mediaType MediaType) *FilterPad { _ = "STUB: not implemented"; return nil }
 
-func (fp *FilterPad) MediaType() MediaType {
-	return fp.mediaType
-}
+func (fp *FilterPad) MediaType() MediaType { _ = "STUB: not implemented"; return *new(MediaType) }

@@ -31,10 +31,6 @@ const (
 )
 
 // https://ffmpeg.org/doxygen/8.0/pixdesc_8c.html#a7a5b3f4d128f0a0112b4a91f75055339
-func (s ColorSpace) Name() string {
-	return C.GoString(C.av_color_space_name(C.enum_AVColorSpace(s)))
-}
+func (s ColorSpace) Name() string { _ = "STUB: not implemented"; return "" }
 
-func (s ColorSpace) String() string {
-	return s.Name()
-}
+func (s ColorSpace) String() string { _ = "STUB: not implemented"; return "" }

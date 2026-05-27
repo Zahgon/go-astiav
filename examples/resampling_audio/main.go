@@ -253,58 +253,31 @@ func main() {
 }
 
 func flushSoftwareResampleContext(finalFlush bool) error {
+	_ = "STUB: not implemented"
 	// Loop
-	for {
-		// We're making the final flush or there's enough data to flush the resampler
-		if finalFlush || src.Delay(int64(resampledFrame.SampleRate())) >= int64(resampledFrame.NbSamples()) {
-			// Flush resampler
-			if err := src.ConvertFrame(nil, resampledFrame); err != nil {
-				return fmt.Errorf("main: flushing resampler failed: %w", err)
-			}
 
-			// Nothing was resampled
-			if resampledFrame.NbSamples() == 0 {
-				break
-			}
-
-			// Log
-			log.Printf("new resampled frame: nb samples: %d", resampledFrame.NbSamples())
-
-			// Add resampled frame to audio fifo
-			if err := addResampledFrameToAudioFIFO(finalFlush); err != nil {
-				return fmt.Errorf("main: adding resampled frame to audio fifo failed: %w", err)
-			}
-			continue
-		}
-		break
-	}
+	// We're making the final flush or there's enough data to flush the resampler
 	return nil
 }
+
+// Flush resampler
+
+// Nothing was resampled
+
+// Log
+
+// Add resampled frame to audio fifo
 
 func addResampledFrameToAudioFIFO(flush bool) error {
+	_ = "STUB: not implemented"
 	// Write
-	if resampledFrame.NbSamples() > 0 {
-		if _, err := af.Write(resampledFrame); err != nil {
-			return fmt.Errorf("main: writing failed: %w", err)
-		}
-	}
-
-	// Loop
-	for {
-		// We're flushing or there's enough data to read
-		if (flush && af.Size() > 0) || (!flush && af.Size() >= finalFrame.NbSamples()) {
-			// Read
-			n, err := af.Read(finalFrame)
-			if err != nil {
-				return fmt.Errorf("main: reading failed: %w", err)
-			}
-			finalFrame.SetNbSamples(n)
-
-			// Log
-			log.Printf("new final frame: nb samples: %d", finalFrame.NbSamples())
-			continue
-		}
-		break
-	}
 	return nil
 }
+
+// Loop
+
+// We're flushing or there's enough data to read
+
+// Read
+
+// Log

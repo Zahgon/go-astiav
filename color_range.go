@@ -15,10 +15,6 @@ const (
 )
 
 // https://ffmpeg.org/doxygen/8.0/pixdesc_8c.html#a590decf389632dd3af095f3096a92caf
-func (r ColorRange) Name() string {
-	return C.GoString(C.av_color_range_name(C.enum_AVColorRange(r)))
-}
+func (r ColorRange) Name() string { _ = "STUB: not implemented"; return "" }
 
-func (r ColorRange) String() string {
-	return r.Name()
-}
+func (r ColorRange) String() string { _ = "STUB: not implemented"; return "" }

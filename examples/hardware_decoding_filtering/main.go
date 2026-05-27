@@ -279,166 +279,67 @@ func main() {
 }
 
 func initFilter() (err error) {
+	_ = "STUB: not implemented"
 	// Allocate graph
-	if filterGraph = astiav.AllocFilterGraph(); filterGraph == nil {
-		err = errors.New("main: graph is nil")
-		return
-	}
-	c.Add(filterGraph.Free)
-
-	// Allocate outputs
-	outputs := astiav.AllocFilterInOut()
-	if outputs == nil {
-		err = errors.New("main: outputs is nil")
-		return
-	}
-	c.Add(outputs.Free)
-
-	// Allocate inputs
-	inputs := astiav.AllocFilterInOut()
-	if inputs == nil {
-		err = errors.New("main: inputs is nil")
-		return
-	}
-	c.Add(inputs.Free)
-
-	// Create buffersrc
-	buffersrc := astiav.FindFilterByName("buffer")
-	if buffersrc == nil {
-		err = errors.New("main: buffersrc is nil")
-		return
-	}
-
-	// Create buffersink
-	buffersink := astiav.FindFilterByName("buffersink")
-	if buffersink == nil {
-		err = errors.New("main: buffersink is nil")
-		return
-	}
-
-	// Create filter contexts
-	if buffersrcContext, err = filterGraph.NewBuffersrcFilterContext(buffersrc, "in"); err != nil {
-		err = fmt.Errorf("main: creating buffersrc context failed: %w", err)
-		return
-	}
-	if buffersinkContext, err = filterGraph.NewBuffersinkFilterContext(buffersink, "in"); err != nil {
-		err = fmt.Errorf("main: creating buffersink context failed: %w", err)
-		return
-	}
-
-	// Create buffersrc context parameters
-	buffersrcContextParameters := astiav.AllocBuffersrcFilterContextParameters()
-	defer buffersrcContextParameters.Free()
-	buffersrcContextParameters.SetHardwareFramesContext(decodedHardwareFrame.HardwareFramesContext())
-	buffersrcContextParameters.SetHeight(decCodecContext.Height())
-	buffersrcContextParameters.SetPixelFormat(decCodecContext.PixelFormat())
-	buffersrcContextParameters.SetSampleAspectRatio(decCodecContext.SampleAspectRatio())
-	buffersrcContextParameters.SetTimeBase(inputStream.TimeBase())
-	buffersrcContextParameters.SetWidth(decCodecContext.Width())
-
-	// Set buffersrc context parameters
-	if err = buffersrcContext.SetParameters(buffersrcContextParameters); err != nil {
-		err = fmt.Errorf("main: setting buffersrc context parameters failed: %w", err)
-		return
-	}
-
-	// Initialize buffersrc context
-	if err = buffersrcContext.Initialize(nil); err != nil {
-		err = fmt.Errorf("main: initializing buffersrc context failed: %w", err)
-		return
-	}
-
-	// Update outputs
-	outputs.SetName("in")
-	outputs.SetFilterContext(buffersrcContext.FilterContext())
-	outputs.SetPadIdx(0)
-	outputs.SetNext(nil)
-
-	// Update inputs
-	inputs.SetName("out")
-	inputs.SetFilterContext(buffersinkContext.FilterContext())
-	inputs.SetPadIdx(0)
-	inputs.SetNext(nil)
-
-	// Loop through filters
-	for _, f := range filterGraph.Filters() {
-		// Filter doesn't handle hardware devices
-		if !f.Filter().Flags().Has(astiav.FilterFlagHardwareDevice) {
-			continue
-		}
-
-		// Update hardware device context
-		f.SetHardwareDeviceContext(hardwareDeviceContext)
-	}
-
-	// Parse
-	if err = filterGraph.Parse(*filter, inputs, outputs); err != nil {
-		err = fmt.Errorf("main: parsing filter failed: %w", err)
-		return
-	}
-
-	// Configure
-	if err = filterGraph.Configure(); err != nil {
-		err = fmt.Errorf("main: configuring filter failed: %w", err)
-		return
-	}
-
-	// Allocate frame
-	filteredHardwareFrame = astiav.AllocFrame()
-	c.Add(filteredHardwareFrame.Free)
-	return
-}
-
-func filterFrame() (err error) {
-	// Add frame
-	if err = buffersrcContext.AddFrame(decodedHardwareFrame, astiav.NewBuffersrcFlags(astiav.BuffersrcFlagKeepRef)); err != nil {
-		err = fmt.Errorf("main: adding frame failed: %w", err)
-		return
-	}
-
-	// Loop
-	for {
-		// We use a closure to ease unreferencing the frame
-		if stop, err := func() (bool, error) {
-			// Get frame
-			if err := buffersinkContext.GetFrame(filteredHardwareFrame, astiav.NewBuffersinkFlags()); err != nil {
-				if errors.Is(err, astiav.ErrEof) || errors.Is(err, astiav.ErrEagain) {
-					return true, nil
-				}
-				return false, fmt.Errorf("main: getting frame failed: %w", err)
-			}
-
-			// Make sure to unrefernce the frame
-			defer filteredHardwareFrame.Unref()
-
-			// Do something with hardware frame
-			if err := doSomethingWithHardwareFrame(filteredHardwareFrame); err != nil {
-				return false, fmt.Errorf("main: doing something with hardware frame failed: %w", err)
-			}
-			return false, nil
-		}(); err != nil {
-			return err
-		} else if stop {
-			break
-		}
-
-	}
-	return
-}
-
-func doSomethingWithHardwareFrame(hardwareFrame *astiav.Frame) error {
-	// Transfer hardware data
-	if err := hardwareFrame.TransferHardwareData(softwareFrame); err != nil {
-		return fmt.Errorf("main: transferring hardware data failed: %w", err)
-	}
-
-	// Make sure to unreference software frame
-	defer softwareFrame.Unref()
-
-	// Update pts
-	softwareFrame.SetPts(hardwareFrame.Pts())
-
-	// Do something with software frame
-	log.Printf("new software frame: pts: %d", softwareFrame.Pts())
 	return nil
 }
+
+// Allocate outputs
+
+// Allocate inputs
+
+// Create buffersrc
+
+// Create buffersink
+
+// Create filter contexts
+
+// Create buffersrc context parameters
+
+// Set buffersrc context parameters
+
+// Initialize buffersrc context
+
+// Update outputs
+
+// Update inputs
+
+// Loop through filters
+
+// Filter doesn't handle hardware devices
+
+// Update hardware device context
+
+// Parse
+
+// Configure
+
+// Allocate frame
+
+func filterFrame() (err error) {
+	_ = "STUB: not implemented"
+	// Add frame
+	return nil
+}
+
+// Loop
+
+// We use a closure to ease unreferencing the frame
+
+// Get frame
+
+// Make sure to unrefernce the frame
+
+// Do something with hardware frame
+
+func doSomethingWithHardwareFrame(hardwareFrame *astiav.Frame) error {
+	_ = "STUB: not implemented"
+	// Transfer hardware data
+	return nil
+}
+
+// Make sure to unreference software frame
+
+// Update pts
+
+// Do something with software frame

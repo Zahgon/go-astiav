@@ -5,34 +5,18 @@ package astiav
 //#include <libavutil/mem.h>
 //#include <stdlib.h>
 import "C"
-import "unsafe"
 
 type IOInterrupter struct {
 	c *C.AVIOInterruptCB
 	i C.atomic_int
 }
 
-func NewIOInterrupter() *IOInterrupter {
-	i := &IOInterrupter{}
-	i.c = C.astiavNewInterruptCallback(&i.i)
-	return i
-}
+func NewIOInterrupter() *IOInterrupter { _ = "STUB: not implemented"; return nil }
 
-func (i *IOInterrupter) Free() {
-	if i.c != nil {
-		C.av_free(unsafe.Pointer(i.c))
-		i.c = nil
-	}
-}
+func (i *IOInterrupter) Free() { _ = "STUB: not implemented"; return }
 
-func (i *IOInterrupter) Interrupt() {
-	C.astiavAtomicStoreInt(&i.i, 1)
-}
+func (i *IOInterrupter) Interrupt() { _ = "STUB: not implemented"; return }
 
-func (i *IOInterrupter) Interrupted() bool {
-	return C.astiavAtomicLoadInt(&i.i) == 1
-}
+func (i *IOInterrupter) Interrupted() bool { _ = "STUB: not implemented"; return false }
 
-func (i *IOInterrupter) Resume() {
-	C.astiavAtomicStoreInt(&i.i, 0)
-}
+func (i *IOInterrupter) Resume() { _ = "STUB: not implemented"; return }

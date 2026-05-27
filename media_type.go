@@ -18,6 +18,4 @@ const (
 )
 
 // https://ffmpeg.org/doxygen/8.0/group__lavu__misc.html#gaf21645cfa855b2caf9699d7dc7b2d08e
-func (t MediaType) String() string {
-	return C.GoString(C.av_get_media_type_string((C.enum_AVMediaType)(t)))
-}
+func (t MediaType) String() string { _ = "STUB: not implemented"; return "" }

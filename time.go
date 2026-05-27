@@ -17,9 +17,7 @@ var (
 )
 
 // https://ffmpeg.org/doxygen/8.0/time_8c.html#adf0e36df54426fa167e3cc5a3406f3b7
-func RelativeTime() int64 {
-	return int64(C.av_gettime_relative())
-}
+func RelativeTime() int64 { _ = "STUB: not implemented"; return 0 }
 
 type CompareTimestampsResult uint8
 
@@ -32,14 +30,6 @@ const (
 
 // https://ffmpeg.org/doxygen/8.0/group__lavu__math.html#ga151744358fff630942b926e67e67c415
 func CompareTimestamps(a, b int64, timeBaseA, timeBaseB Rational) CompareTimestampsResult {
-	switch C.av_compare_ts(C.int64_t(a), timeBaseA.c, C.int64_t(b), timeBaseB.c) {
-	case C.int(-1):
-		return CompareTimestampsResultABeforeB
-	case C.int(0):
-		return CompareTimestampsResultAEqualB
-	case C.int(1):
-		return CompareTimestampsResultAAfterB
-	default:
-		return CompareTimestampsResultUndefined
-	}
+	_ = "STUB: not implemented"
+	return *new(CompareTimestampsResult)
 }

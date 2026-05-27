@@ -163,34 +163,17 @@ func main() {
 }
 
 func filterBitStream(pkt *astiav.Packet, s *stream) error {
+	_ = "STUB: not implemented"
 	// Send packet
-	if err := s.bitStreamFilterContext.SendPacket(pkt); err != nil && !errors.Is(err, astiav.ErrEagain) {
-		return fmt.Errorf("main: sending packet failed: %w", err)
-	}
-
-	// Loop
-	for {
-		// We use a closure to ease unreferencing the packet
-		if stop, err := func() (bool, error) {
-			// Receive packet
-			if err := s.bitStreamFilterContext.ReceivePacket(s.bitStreamPkt); err != nil {
-				if errors.Is(err, astiav.ErrEof) || errors.Is(err, astiav.ErrEagain) {
-					return true, nil
-				}
-				return false, fmt.Errorf("main: receiving packet failed: %w", err)
-			}
-
-			// Make sure to unreference the packet
-			defer s.bitStreamPkt.Unref()
-
-			// Do something with packet
-			log.Printf("new filtered packet: stream %d - pts: %d", s.bitStreamPkt.StreamIndex(), s.bitStreamPkt.Pts())
-			return false, nil
-		}(); err != nil {
-			return err
-		} else if stop {
-			break
-		}
-	}
 	return nil
 }
+
+// Loop
+
+// We use a closure to ease unreferencing the packet
+
+// Receive packet
+
+// Make sure to unreference the packet
+
+// Do something with packet

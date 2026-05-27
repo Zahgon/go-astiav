@@ -24,20 +24,16 @@ const (
 )
 
 // https://ffmpeg.org/doxygen/8.0/group__lavu__sampfmts.html#ga31b9d149b2de9821a65f4f5612970838
-func (f SampleFormat) Name() string {
-	return C.GoString(C.av_get_sample_fmt_name((C.enum_AVSampleFormat)(f)))
-}
+func (f SampleFormat) Name() string { _ = "STUB: not implemented"; return "" }
 
 func (f SampleFormat) String() string {
-	return f.Name()
+	_ = "STUB: not implemented"
+
+	// https://ffmpeg.org/doxygen/8.0/group__lavu__sampfmts.html#ga0c3c218e1dd570ad4917c69a35a6c77d
+	return ""
 }
 
-// https://ffmpeg.org/doxygen/8.0/group__lavu__sampfmts.html#ga0c3c218e1dd570ad4917c69a35a6c77d
-func (f SampleFormat) BytesPerSample() int {
-	return int(C.av_get_bytes_per_sample((C.enum_AVSampleFormat)(f)))
-}
+func (f SampleFormat) BytesPerSample() int { _ = "STUB: not implemented"; return 0 }
 
 // https://ffmpeg.org/doxygen/8.0/group__lavu__sampfmts.html#ga06ba8a64dc4382c422789a5d0b6bf592
-func (f SampleFormat) IsPlanar() bool {
-	return C.av_sample_fmt_is_planar((C.enum_AVSampleFormat)(f)) > 0
-}
+func (f SampleFormat) IsPlanar() bool { _ = "STUB: not implemented"; return false }

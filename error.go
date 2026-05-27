@@ -43,26 +43,9 @@ const (
 	ErrUnknown          = Error(C.AVERROR_UNKNOWN)
 )
 
-func newError(ret C.int) error {
-	i := int(ret)
-	if i >= 0 {
-		return nil
-	}
-	return Error(i)
-}
+func newError(ret C.int) error { _ = "STUB: not implemented"; return nil }
 
 // https://ffmpeg.org/doxygen/8.0/group__lavu__error.html#ga5792b4a2d18d7d9cb0efbcfc335dce24
-func (e Error) Error() string {
-	s, _ := stringFromC(255, func(buf *C.char, size C.size_t) error {
-		return newError(C.av_strerror(C.int(e), buf, size))
-	})
-	return s
-}
+func (e Error) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e Error) Is(err error) bool {
-	a, ok := err.(Error)
-	if !ok {
-		return false
-	}
-	return int(a) == int(e)
-}
+func (e Error) Is(err error) bool { _ = "STUB: not implemented"; return false }

@@ -563,14 +563,8 @@ const (
 	CodecIDZmbv                     = CodecID(C.AV_CODEC_ID_ZMBV)
 )
 
-func (c CodecID) MediaType() MediaType {
-	return MediaType(C.avcodec_get_type((C.enum_AVCodecID)(c)))
-}
+func (c CodecID) MediaType() MediaType { _ = "STUB: not implemented"; return *new(MediaType) }
 
-func (c CodecID) Name() string {
-	return C.GoString(C.avcodec_get_name((C.enum_AVCodecID)(c)))
-}
+func (c CodecID) Name() string { _ = "STUB: not implemented"; return "" }
 
-func (c CodecID) String() string {
-	return c.Name()
-}
+func (c CodecID) String() string { _ = "STUB: not implemented"; return "" }

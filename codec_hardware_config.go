@@ -9,20 +9,24 @@ type CodecHardwareConfig struct {
 }
 
 func newCodecHardwareConfigFromC(c *C.AVCodecHWConfig) CodecHardwareConfig {
-	return CodecHardwareConfig{c: c}
+	_ = "STUB: not implemented"
+	return *new(CodecHardwareConfig)
 }
 
 // https://ffmpeg.org/doxygen/8.0/structAVCodecHWConfig.html#a1474cb73c1f41e377dc5070ae373ac40
 func (chc CodecHardwareConfig) HardwareDeviceType() HardwareDeviceType {
-	return HardwareDeviceType(chc.c.device_type)
+	_ = "STUB: not implemented"
+	return *new(HardwareDeviceType)
 }
 
 // https://ffmpeg.org/doxygen/8.0/structAVCodecHWConfig.html#a208c924c3f626b01bf2020eef9eb4905
 func (chc CodecHardwareConfig) MethodFlags() CodecHardwareConfigMethodFlags {
-	return CodecHardwareConfigMethodFlags(chc.c.methods)
+	_ = "STUB: not implemented"
+	return *new(CodecHardwareConfigMethodFlags)
 }
 
 // https://ffmpeg.org/doxygen/8.0/structAVCodecHWConfig.html#a9352b11d6d6b315fe3c61b65447d5174
 func (chc CodecHardwareConfig) PixelFormat() PixelFormat {
-	return PixelFormat(chc.c.pix_fmt)
+	_ = "STUB: not implemented"
+	return *new(PixelFormat)
 }

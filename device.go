@@ -4,6 +4,4 @@ package astiav
 import "C"
 
 // https://ffmpeg.org/doxygen/8.0/group__lavd.html#ga7c90a3585267b55941ae2f7388c006b6
-func RegisterAllDevices() {
-	C.avdevice_register_all()
-}
+func RegisterAllDevices() { _ = "STUB: not implemented"; return }

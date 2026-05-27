@@ -18,6 +18,4 @@ const (
 )
 
 // https://ffmpeg.org/doxygen/8.0/group__lavu__picture.html#gacbf2ea8b2b89924c890ef8ec10a3d922
-func (t PictureType) String() string {
-	return string(rune(C.av_get_picture_type_char((C.enum_AVPictureType)(t))))
-}
+func (t PictureType) String() string { _ = "STUB: not implemented"; return "" }
